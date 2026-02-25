@@ -23,14 +23,19 @@ on the PC */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#ifdef UNIX
-#include <sys/io.h>
+
+#ifdef __APPLE__
+#	include <sys/uio.h>
+#elifdef UNIX
+#	include <sys/io.h>
 #else
-#include <io.h>
+#  include <io.h>
 #endif
+
 #include "defs.h"
 #include "tzxfile.h"
 #include "getopt.h"
+#include "ctype.h"
 
 #if defined(_MSC_VER) || defined(__BORLANDC__)
 typedef unsigned __int64 ulong64;
